@@ -3,6 +3,9 @@ model_list:
   - model_name: gpt120
     litellm_params:
       model: openrouter/openai/gpt-oss-120b
+    model_info:
+      input_cost_per_token: 0.000000039    # $0.039 per M
+      output_cost_per_token: 0.00000019    # $0.19 per M
 
   - model_name: mini
     litellm_params:
@@ -36,17 +39,17 @@ model_list:
       model: openai/gpt-3.5-turbo
       api_base: http://10.50.0.11:8081/v1
 
-  - model_name: cohe
-    litellm_params:
-      model: cohere/command-a-03-2025
+#  - model_name: cohe
+#    litellm_params:
+#      model: cohere/command-a-03-2025
 
-  - model_name: ngrok
-    litellm_params:
-      model: openai/ngrok/auto
-      api_base: https://gateway.ngrok.ai
-    model_info:
-      input_cost_per_token: 0.0000010    # $1.00 per M, placeholder
-      output_cost_per_token: 0.0000050   # $5.00 per M, placeholder
+#  - model_name: ngrok
+#    litellm_params:
+#      model: openai/ngrok/auto
+#      api_base: https://gateway.ngrok.ai
+#    model_info:
+#      input_cost_per_token: 0.0000010    # $1.00 per M, placeholder
+#      output_cost_per_token: 0.0000050   # $5.00 per M, placeholder
 
 
 router_settings:
