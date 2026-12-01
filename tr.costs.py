@@ -1,31 +1,22 @@
 #!/usr/bin/env python3
+"""Group trace-log API calls into transactions separated by >=60s gaps."""
 import sys
 from datetime import datetime, timedelta
 
 GAP = timedelta(seconds=60)
+BAD = {"", "-", "NA", "null"}
 
-def num(s):
+def num(s, cast=float):
+    """Lenient numeric parse: strips $ and commas, maps sentinels/garbage to 0."""
+    s = s.strip()
+    if s in BAD:
+        return cast(0)
     try:
-        s = s.strip()
-        if s in ("", "-", "NA", "null"):
-            return 0.0
-        return float(s.lstrip("$").replace(",", ""))
+        return cast(s.lstrip("$").replace(",", ""))
     except ValueError:
-        return 0.0
-
-def intnum(s):
-    try:
-        s = s.strip()
-        if s in ("", "-", "NA", "null"):
-            return 0
-        return int(s)
-    except ValueError:
-        return 0
+        return cast(0)
 
 def parse(line):
-    line = line.strip()
-    if not line:
-        return None
     f = line.split()
     if len(f) < 10:
         return None
@@ -33,24 +24,26 @@ def parse(line):
         ts = datetime.fromisoformat(f[0])
     except ValueError:
         return None
-    return ts, intnum(f[-6]), intnum(f[-5]), num(f[-2]), num(f[-1])
+    return ts, num(f[-6], int), num(f[-5], int), num(f[-2]), num(f[-1])
 
 def report(tx):
     start, end = tx[0][0], tx[-1][0]
-    cin = sum(r[3] for r in tx)
-    cout = sum(r[4] for r in tx)
-    dur = (end - start).total_seconds()
-    print(f"TX  start={start}  end={end}  dur={dur:.0f}s  calls={len(tx)}  "
-          f"tok_in={sum(r[1] for r in tx)}  tok_out={sum(r[2] for r in tx)}")
-    print(f"    cost_in=${cin:.6f}  cost_out=${cout:.6f}  total=${cin+cout:.6f}\n")
+    ci = sum(r[3] for r in tx)
+    co = sum(r[4] for r in tx)
+    print(f"TX  start={start}  end={end}  dur={(end - start).total_seconds():.0f}s  "
+          f"calls={len(tx)}  tok_in={sum(r[1] for r in tx)}  tok_out={sum(r[2] for r in tx)}")
+    print(f"    cost_in=${ci:.6f}  cost_out=${co:.6f}  total=${ci + co:.6f}\n")
 
 def main(path):
-    with open(path, encoding="utf-8") as fh:
-        rows = [r for r in (parse(l) for l in fh) if r]
+    try:
+        with open(path, encoding="utf-8") as fh:
+            rows = sorted(filter(None, map(parse, fh)), key=lambda r: r[0])
+    except OSError as e:
+        print(f"cannot read {path}: {e}", file=sys.stderr)
+        return 1
     if not rows:
         print("no valid rows")
-        return
-    rows.sort(key=lambda r: r[0])
+        return 0
 
     tx = [rows[0]]
     for r in rows[1:]:
@@ -60,7 +53,7 @@ def main(path):
             report(tx)
             tx = [r]
     report(tx)
+    return 0
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "trace.log")
-
+    main("trace.log")
