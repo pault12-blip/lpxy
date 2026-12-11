@@ -241,6 +241,9 @@ def upstream(dep, payload, model_name, suffix, stream=False):
     body = copy.deepcopy(payload)
     body["model"] = mid
 
+    if "openrouter" in base.lower():
+        body["reasoning"] = {"exclude": True}
+
     url = f"{base}/{suffix}"
 
     hdrs = {"Content-Type": "application/json"}
