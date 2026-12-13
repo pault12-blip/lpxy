@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Group trace-log API calls into transactions separated by >=60s gaps."""
+"""Group trace-log API calls into transactions separated by >=60s gaps.
+
+Layout: <ts> <prefix...> endpoint tok_in tok_out {code dur} $cost_in $cost_out [extras...]
+The two adjacent $-fields anchor the parse; code/dur may appear in either
+order, and 0+ trailing numeric extras are per-call ratios -> averaged.
+"""
+import re
 import sys
 from datetime import datetime, timedelta
 
 GAP = timedelta(seconds=60)
 BAD = {"", "-", "NA", "null"}
+CODE = re.compile(r"^[1-5]\d\d$")
+EXTRA_NAMES = ("avg-rin", "avg-rout")
 
 
 def num(s, cast=float):
@@ -19,16 +27,40 @@ def num(s, cast=float):
 
 
 def parse(line):
-    """Fields: ... endpoint[-7] tok_in[-6] tok_out[-5] dur[-4] code[-3] cost_in[-2] cost_out[-1]"""
     f = line.split()
-    if len(f) < 10:
+    if len(f) < 8:
         return None
     try:
         ts = datetime.fromisoformat(f[0])
     except ValueError:
         return None
-    return (ts, num(f[-6], int), num(f[-5], int), num(f[-2]), num(f[-1]),
-            f[-7], num(f[-4]), f[-3])
+
+    c = next((i for i in range(len(f) - 1)
+              if f[i].startswith("$") and f[i + 1].startswith("$")), None)
+    if c is None or c < 5:
+        return None
+
+    a, b = f[c - 2], f[c - 1]
+    code, dur = (a, num(b)) if CODE.match(a) else (b, num(a))
+
+    return (ts, num(f[c - 4], int), num(f[c - 3], int), num(f[c]), num(f[c + 1]),
+            f[c - 5], dur, code, [num(x) for x in f[c + 2:]])
+
+
+def _avg_extras(rows):
+    """Trailing numeric fields are per-call ratios -> average, not sum."""
+    n = max((len(r[8]) for r in rows), default=0)
+    out = []
+    for k in range(n):
+        vals = [r[8][k] for r in rows if k < len(r[8])]
+        out.append(sum(vals) / len(vals) if vals else 0.0)
+    return out
+
+
+def _fmt_extras(ex):
+    return "  ".join(
+        f"{EXTRA_NAMES[k] if k < len(EXTRA_NAMES) else f'avg-x{k + 1}'}={v:.3f}"
+        for k, v in enumerate(ex))
 
 
 def report(tx):
@@ -40,22 +72,30 @@ def report(tx):
     span = (end - start).total_seconds()
     wall = sum(r[6] for r in tx)
     errs = sum(1 for r in tx if not r[7].startswith("2"))
+    ex = _avg_extras(tx)
 
     print(f"TX  start={start}  end={end}  dur={span:.0f}s  "
           f"calls={len(tx)}  tok_in={ti}  tok_out={to}")
-    print(f"    cost_in=${ci:.6f}  cost_out=${co:.6f}  total=${ci + co:.6f}")
+    line = f"    cost_in=${ci:.6f}  cost_out=${co:.6f}  total=${ci + co:.6f}"
+    if any(ex):
+        line += "  " + _fmt_extras(ex)
+    print(line)
 
     w = max(len(r[5]) for r in tx)
-    for ts, i, o, cin, cout, ep, d, code in tx:
+    for ts, i, o, cin, cout, ep, d, code, xs in tx:
         print(f"\t{ts.strftime('%H:%M:%S')}  {ep:<{w}}  {i:>7} {o:>7}  "
-              f"{d:>7.2f}s  {code:>4}  ${cin + cout:.6f}")
+              f"{d:>7.2f}s  {code:>4}  ${cin + cout:.6f}"
+              + "".join(f"  {v:>7.3f}" for v in xs))
 
     if len(tx) > 1:
-        print(f"    api_time={wall:.2f}s ({wall / span * 100:.0f}% of span)" if span else
-              f"    api_time={wall:.2f}s")
-        print(f"    avg_call={wall / len(tx):.2f}s  max_call={max(r[6] for r in tx):.2f}s  "
-              f"errors={errs}  tok_ratio={to / ti:.2f}" if ti else
-              f"    avg_call={wall / len(tx):.2f}s  errors={errs}")
+        print(f"    api_time={wall:.2f}s ({wall / span * 100:.0f}% of span)" if span
+              else f"    api_time={wall:.2f}s")
+        s = (f"    avg_call={wall / len(tx):.2f}s  "
+             f"max_call={max(r[6] for r in tx):.2f}s  errors={errs}")
+        rs = [r[2] / r[1] for r in tx if r[1]]
+        if rs:
+            s += f"  tok_ratio={to / ti:.2f} (avg/call {sum(rs) / len(rs):.2f})"
+        print(s)
         if ti + to:
             print(f"    $/call=${(ci + co) / len(tx):.6f}  "
                   f"$/1k_tok=${(ci + co) / (ti + to) * 1000:.6f}")
@@ -85,10 +125,14 @@ def main(path):
     for t in txs:
         report(t)
 
-    calls = sum(len(t) for t in txs)
-    total = sum(r[3] + r[4] for t in txs for r in t)
-    print(f"TOTAL  tx={len(txs)}  calls={calls}  cost=${total:.6f}  "
-          f"avg_tx=${total / len(txs):.6f}")
+    flat = [r for t in txs for r in t]
+    total = sum(r[3] + r[4] for r in flat)
+    ex = _avg_extras(flat)
+    line = (f"TOTAL  tx={len(txs)}  calls={len(flat)}  cost=${total:.6f}  "
+            f"avg_tx=${total / len(txs):.6f}")
+    if any(ex):
+        line += "  " + _fmt_extras(ex)
+    print(line)
     return 0
 
 

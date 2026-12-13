@@ -10,6 +10,7 @@ from flask import Flask, request, Response
 import yaml, requests, random, time, os, copy, threading, json, traceback
 from collections import defaultdict
 from urllib.parse import urlparse
+import zlib
 
 app = Flask(__name__)
 
@@ -23,6 +24,58 @@ bases:      dict[str, str] = {}
 err_lock   = threading.Lock()
 trace_lock = threading.Lock()
 debug_lock = threading.Lock()
+
+def cratio(t):
+    try:
+        if isinstance(t, str):
+            t = t.encode("utf-8", "replace")
+        if not t:
+            return "-"
+        return f"{len(zlib.compress(t)) / len(t):.3f}"
+    except Exception:
+        return "-"
+
+def prompt_text(payload):
+    parts = []
+    for m in payload.get("messages", []) or []:
+        c = m.get("content")
+        if isinstance(c, str):
+            parts.append(c)
+        elif isinstance(c, list):
+            for p in c:
+                if isinstance(p, dict) and isinstance(p.get("text"), str):
+                    parts.append(p["text"])
+    p = payload.get("prompt")
+    if not parts and isinstance(p, str):
+        parts.append(p)
+    return "\n".join(parts)
+
+def response_text(r):
+    try:
+        out = []
+        for ch in r.json().get("choices", []) or []:
+            msg = ch.get("message") or {}
+            out.append(msg.get("content") or ch.get("text") or "")
+        return "\n".join(x for x in out if x)
+    except Exception:
+        return ""
+
+def stream_text(chunks):
+    out = []
+    for line in b"".join(chunks).decode("utf-8", "replace").split("\n"):
+        if not line.startswith("data: "):
+            continue
+        body = line[6:].strip()
+        if body == "[DONE]":
+            continue
+        try:
+            obj = json.loads(body)
+        except Exception:
+            continue
+        for ch in obj.get("choices", []) or []:
+            d = ch.get("delta") or {}
+            out.append(d.get("content") or ch.get("text") or "")
+    return "".join(x for x in out if x)
 
 
 # ── debug ─────────────────────────────────────────────────────────────────────
@@ -179,11 +232,12 @@ def usage_from_response(r):
 
 
 # ── trace ─────────────────────────────────────────────────────────────────────
-def trace(provider, model, name, bin, bout, code, secs, cin, cout):
+def trace(provider, model, name, bin, bout, code, secs, cin, cout, rin="-", rout="-"):
     ts = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())
     with trace_lock:
         with open("trace.log", "a") as f:
-            f.write(f"{ts} {provider} {model} {name} {bin} {bout} {code} {secs:.3f} {cin} {cout}\n")
+            f.write(f"{ts} {provider} {model} {name} {bin} {bout} {code} "
+                    f"{secs:.3f} {cin} {cout} {rin} {rout}\n")
 
 
 # ── routing ───────────────────────────────────────────────────────────────────
@@ -274,6 +328,7 @@ def handle(suffix):
     stream    = payload.get("stream", False)
     retries   = router_cfg.get("num_retries", 0)
     bin       = len(request.get_data())
+    r_in      = cratio(prompt_text(payload))
 
     candidates = [req_model] + fallbacks(req_model)
     debug(f"request model={req_model}  stream={stream}  retries={retries}  "
@@ -301,40 +356,46 @@ def handle(suffix):
                 if code == 200:
                     if stream:
                         def _gen(r=r, p=prov, m_=m, rm=req_model,
-                                 t0_=t0, d=dep):
-                            bout = 0
-                            usage = {}
+                                 t0_=t0, d=dep, r_in=r_in):
+                            bout, usage, buf, chunk = 0, {}, [], b""
                             for chunk in r.iter_content(chunk_size=None):
                                 bout += len(chunk)
+                                buf.append(chunk)
                                 yield chunk
                             try:
-                                lines = chunk.decode().strip().split("\n")
-                                for line in reversed(lines):
+                                for line in reversed(chunk.decode().strip().split("\n")):
                                     if line.startswith("data: "):
                                         obj = json.loads(line[6:])
-                                        if "usage" in obj and obj["usage"]:
+                                        if obj.get("usage"):
                                             usage = obj["usage"]
                                             break
                             except Exception:
                                 pass
+
                             cin, cout = calc_cost(usage, d, m_) if usage else ("-", "-")
-                            trace(p, m_, rm, bin, bout, 200,
-                                  time.time() - t0_, cin, cout)
+                            trace(p, m_, rm, bin, bout, 200, time.time() - t0_,
+                                  cin, cout, r_in, cratio(stream_text(buf)))
+
+
                         return Response(_gen(), 200,
                                         content_type=r.headers.get(
                                             "Content-Type", "text/event-stream"))
 
                     bout = len(r.content)
+
                     usage = usage_from_response(r)
                     cin, cout = calc_cost(usage, dep, m)
-                    trace(prov, m, req_model, bin, bout, 200, el, cin, cout)
+                    trace(prov, m, req_model, bin, bout, 200, el, cin, cout,
+                          r_in, cratio(response_text(r)))
+
                     return Response(r.content, 200,
                                     content_type=r.headers.get(
                                         "Content-Type", "application/json"))
 
                 # non-200: save it, trace it
-                bout = len(r.content) if r.content else 0
-                trace(prov, m, req_model, bin, bout, code, el, "-", "-")
+                bout = len(r.content)
+                trace(prov, m, req_model, bin, bout, code, el, "-", "-", r_in, "-")
+
                 last_resp = r
                 last_code = code
                 if code < 500:
@@ -343,8 +404,8 @@ def handle(suffix):
 
             except Exception as exc:
                 log_error(exc)
-                trace(prov, m, req_model, bin, 0, 0,
-                      time.time() - t0, "-", "-")
+                trace(prov, m, req_model, bin, 0, 0, time.time() - t0, "-", "-", r_in, "-")
+
                 debug(f"abort   model={m}  exception={exc}, no retry")
                 break
 
