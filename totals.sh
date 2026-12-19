@@ -1,22 +1,56 @@
-#!/usr/bin/env bash
-printf '%-30s %5s %10s %10s %8s %7s %10s %12s %8s %8s\n' ENDPOINT/MODEL N AVG_IN AVG_OUT OK% ERR% AVG_TIME 'AVG_$' AVG_RIN AVG_ROUT
-awk 'NF>=12 {
-  k = $2"/"$3
-  cin = substr($9,2); cout = substr($10,2)
-  n[k]++
-  si[k] += $5
-  so[k] += $6
-  st[k] += $8
-  sc[k] += cin + cout
-  srin[k] += $11
-  srou[k] += $12
-  if ($7 == 200) ok[k]++
+#!/usr/bin/env perl
+use strict;
+use warnings;
+
+my $NUM = qr/^-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?$/;
+
+my $file = shift // 'trace.log';
+open my $fh, '<', $file or die "$0: $file: $!\n";
+
+my (%s, $bad);
+
+while (my $line = <$fh>) {
+    chomp $line;
+    next if $line =~ /^\s*(?:#|$)/;
+
+    my @f = split ' ', $line;
+    unless (@f >= 12) { $bad++; next }
+
+    # 0:ts 1:endpoint 2:requested 3:served 4:tok_in 5:tok_out 6:status
+    # 7:time 8:cost_in 9:cost_out 10:rin 11:rout
+    my ($ep, $req, $got, @n) = @f[1 .. 11];
+    s/[\$,]//g for @n;
+    if (grep { !/$NUM/ } @n) { $bad++; next }
+    my ($in, $out, $st, $t, $cin, $cout, $rin, $rout) = @n;
+
+    # group by endpoint + requested->served: routed requests are NOT folded in
+    my $key = $req eq $got ? "$ep/$req" : "$ep/$req->$got";
+
+    my $r = $s{$key} //= { n => 0, ok => 0, map { $_ => 0 }
+                           qw(in out t c rin rout) };
+    $r->{n}++;
+    $r->{ok}++ if $st == 200;
+    $r->{in}   += $in;
+    $r->{out}  += $out;
+    $r->{t}    += $t;
+    $r->{c}    += $cin + $cout;
+    $r->{rin}  += $rin;
+    $r->{rout} += $rout;
 }
-END {
-  for (k in n)
-    printf "%.9f\t%-30s %5d %10.1f %10.1f %7.1f%% %6.1f%% %9.3fs $%.6f %7.3f %7.3f\n",
-      sc[k] / n[k], k, n[k], si[k] / n[k], so[k] / n[k],
-      100 * ok[k] / n[k], 100 - 100 * ok[k] / n[k], st[k] / n[k],
-      sc[k] / n[k], srin[k] / n[k], srou[k] / n[k]
-}' trace.log | sort -rn | cut -f2-
+close $fh;
+
+die "$0: no usable rows in $file (skipped $bad)\n" unless %s;
+
+printf "%-34s %5s %10s %10s %8s %8s %10s %12s %8s %8s\n",
+    qw(ENDPOINT/MODEL N AVG_IN AVG_OUT OK% ERR% AVG_TIME AVG_$ AVG_RIN AVG_ROUT);
+
+for my $k (sort { $s{$b}{c}/$s{$b}{n} <=> $s{$a}{c}/$s{$a}{n} || $a cmp $b }
+           keys %s) {
+    my $r   = $s{$k};
+    my $n   = $r->{n};
+    my $okp = 100 * $r->{ok} / $n;
+    printf "%-34s %5d %10.1f %10.1f %7.1f%% %7.1f%% %9.3fs \$%11.6f %7.3f %7.3f\n",
+        $k, $n, $r->{in}/$n, $r->{out}/$n, $okp, 100 - $okp,
+        $r->{t}/$n, $r->{c}/$n, $r->{rin}/$n, $r->{rout}/$n;
+}
 

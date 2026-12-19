@@ -7,9 +7,14 @@ model_list:
       input_cost_per_token: 0.0000000356    # $0.0356 per M
       output_cost_per_token: 0.0000000815   # $0.0815 per M
 
+#  - model_name: grok-4.7
+#    litellm_params:
+#      model: openrouter/x-ai/grok-4.7
+
   - model_name: grok-4.7
     litellm_params:
-      model: openrouter/x-ai/grok-4.7
+      model: openai/grok-4.7
+      api_base: http://10.50.0.11:8081/v1
     model_info:
       input_cost_per_token: 0.000002       # $2.00 per M
       output_cost_per_token: 0.000006      # $6.00 per M

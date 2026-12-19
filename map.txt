@@ -183,6 +183,7 @@ bedrock_mantle openai.gpt-6.3-astra $8.8000 $44.0000
 databricks databricks-claude-fable-5-2 $8.0000 $40.0000
 databricks system.ai.claude-fable-5-2 $8.0000 $40.0000
 databricks system.ai.gpt-6-2-astra $8.0000 $40.0000
+databricks system.ai.gpt-6-3-astra $8.0000 $40.0000
 anthropic claude-fable-5-2 $8.0000 $40.0000
 anthropic claude-mythos-5-2 $8.0000 $40.0000
 anthropic_google_cloud claude-fable-5-2 $8.0000 $40.0000
@@ -202,7 +203,6 @@ bedrock_converse global.anthropic.claude-mythos-5-2 $8.0000 $40.0000
 bedrock_converse global.openai.gpt-6.2-astra $8.0000 $40.0000
 bedrock_converse global.openai.gpt-6.3-astra $8.0000 $40.0000
 bedrock_converse openai.gpt-6.2-astra $8.0000 $40.0000
-databricks system.ai.gpt-6-3-astra $8.0000 $40.0000
 github_copilot claude-fable-5.2 $8.0000 $40.0000
 github_copilot gpt-6.2-astra $8.0000 $40.0000
 github_copilot gpt-6.3-astra $8.0000 $40.0000
@@ -994,6 +994,7 @@ gmi openai/gpt-6.1-sol $2.0000 $10.0000
 lyceum moonshotai/kimi-k3.1-pro $2.0000 $10.0000
 moonshot kimi-k3.1-pro $2.0000 $10.0000
 nebius moonshotai/Kimi-K3.1-Pro $2.0000 $10.0000
+novita moonshotai/kimi-k3.1-pro $2.0000 $10.0000
 oci google.gemini-2.5-pro $1.2500 $10.0000
 oci openai.gpt-5 $1.2500 $10.0000
 openai chatgpt-image-latest $5.0000 $10.0000
@@ -1193,12 +1194,15 @@ deepinfra Qwen/Qwen3.7-Max $2.5000 $7.5000
 empiriolabs qwen3-7-max $2.5000 $7.5000
 fireworks_ai accounts/fireworks/routers/ember-1-spot $1.5000 $7.5000
 fireworks_ai accounts/fireworks/routers/kimi-k3-spot $1.5000 $7.5000
+gemini gemini-4-helium-eap $1.5000 $7.5000
 gemini gemini-4-hydrogen $1.5000 $7.5000
+gemini gemini-helium $1.5000 $7.5000
 gemini gemini-live-duplex-1 $1.5000 $7.5000
 gemini gemini-nano-banana-2.1 $1.5000 $7.5000
 gemini gemini-nano-banana-3 $1.5000 $7.5000
 gemini gemini-transcribe-1 $1.2500 $7.5000
 github_copilot gemini-4-hydrogen $1.5000 $7.5000
+github_copilot gemini-helium $1.5000 $7.5000
 gmi Qwen/Qwen3.7-Max $2.5000 $7.5000
 gmi google/gemini-3.6-flash $1.5000 $7.5000
 gmi google/gemini-4-hydrogen $1.5000 $7.5000
@@ -1224,6 +1228,7 @@ scaleway mistralai/mistral-medium-3.5-128b $1.5000 $7.5000
 together_ai Qwen/Qwen3.7-Max $2.5000 $7.5000
 vertex_ai gemini-3.8-flash-cyber $1.5000 $7.5000
 vertex_ai gemini-4-hydrogen $1.5000 $7.5000
+vertex_ai gemini-helium $1.5000 $7.5000
 vertex_ai gemini-nano-banana-2.1 $1.5000 $7.5000
 vertex_ai gemini-nano-banana-3 $1.5000 $7.5000
 vertex_ai gemini-transcribe-1 $1.2500 $7.5000
@@ -1525,6 +1530,8 @@ cloudflare @cf/zai-org/glm-5.2 $1.4000 $4.4000
 coralbricks glm-5.3 $1.1200 $4.4000
 coralbricks glm-5.3-fast $1.1200 $4.4000
 coralbricks glm-5.3-fp4 $1.1200 $4.4000
+crusoe zai-org/GLM-5.3 $1.4000 $4.4000
+crusoe zai-org/GLM-5.4 $1.4000 $4.4000
 dashscope glm-5.1 $1.4000 $4.4000
 dashscope glm-5.2 $1.4000 $4.4000
 dashscope glm-5.3 $1.4000 $4.4000
@@ -1562,6 +1569,7 @@ nebius zai-org/GLM-5.4 $1.4000 $4.4000
 novita zai-org/glm-5.1 $1.3800 $4.4000
 novita zai-org/glm-5.2 $1.4000 $4.4000
 novita zai-org/glm-5.3 $1.4000 $4.4000
+novita zai-org/glm-5.4 $1.4000 $4.4000
 openai o3-mini $1.1000 $4.4000
 openai o3-mini-2025-01-31 $1.1000 $4.4000
 openai o4-mini $1.1000 $4.4000
@@ -1611,6 +1619,7 @@ meta muse-spark-1.3 $1.2500 $4.2500
 nebius meta-models/muse-spark-open $1.2500 $4.2500
 together_ai meta-models/Muse-Spark-Open-816B-A42B $1.2500 $4.2500
 vertex_ai meta/muse-spark-1.3 $1.2500 $4.2500
+novita qwen/qwen4-max $1.4130 $4.2400
 bedrock ap-south-1/meta.llama3-70b-instruct-v1:0 $3.1800 $4.2000
 bedrock eu-central-1/amazon.nova-pro-v1:0 $1.0500 $4.2000
 bedrock_converse eu.amazon.nova-pro-v1:0 $1.0500 $4.2000
@@ -1918,6 +1927,7 @@ bedrock_mantle eu-south-1/qwen.qwen3-vl-235b-a22b-instruct $0.6200 $3.1200
 bedrock_mantle eu-west-1/qwen.qwen3-vl-235b-a22b-instruct $0.6200 $3.1200
 bedrock eu-west-2/mistral.devstral-2-123b $0.6200 $3.1000
 bedrock_mantle eu-west-2/mistral.devstral-2-123b $0.6200 $3.1000
+fireworks_ai accounts/fireworks/models/minimax-m4 $0.8000 $3.1000
 opencode_go minimax-m4 $0.8000 $3.1000
 tencent minimax-m4 $0.8000 $3.1000
 aihubmix glm-5v-turbo $0.7042 $3.0985
@@ -2217,7 +2227,6 @@ azure gpt-realtime-2.1-mini-2026-07-07 $0.6000 $2.4000
 azure gpt-realtime-mini $0.6000 $2.4000
 azure gpt-realtime-mini-2025-10-06 $0.6000 $2.4000
 baseten deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast $0.6000 $2.4000
-baseten deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast $0.6000 $2.4000
 baseten deepseek-ai/DeepSeek-V4.1-Flash-Fast $0.6000 $2.4000
 baseten nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B $0.6000 $2.4000
 bedrock anthropic.claude-instant-v1 $0.8000 $2.4000
@@ -2379,10 +2388,12 @@ azure gpt-5-mini-2025-08-07 $0.2500 $2.0000
 azure gpt-5.1-codex-mini $0.2500 $2.0000
 azure gpt-5.1-codex-mini-2025-11-13 $0.2500 $2.0000
 azure_ai mistral-medium-2505 $0.4000 $2.0000
+baseten deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast $0.5000 $2.0000
 bedrock cohere.command-text-v14 $1.0000 $2.0000
 bedrock_converse mistral.devstral-2-123b $0.4000 $2.0000
 bedrock_mantle mistral.devstral-2-123b $0.4000 $2.0000
 cohere command-nightly $1.0000 $2.0000
+crusoe Qwen/Qwen3.8-27B $0.2500 $2.0000
 deepinfra ByteDance/Seed-1.8 $0.2500 $2.0000
 deepinfra XiaomiMiMo/MiMo-V2.5 $0.4000 $2.0000
 deepinfra moonshotai/Kimi-K2-Instruct $0.5000 $2.0000
@@ -2435,6 +2446,7 @@ xai grok-build-0.1 $1.0000 $2.0000
 xai grok-code-fast $1.0000 $2.0000
 xai grok-code-fast-1 $1.0000 $2.0000
 xai grok-code-fast-1-0825 $1.0000 $2.0000
+databricks databricks-deepseek-v4-1-flash-1214-fast $0.5000 $2.0000
 databricks databricks-gpt-5-mini $0.2500 $2.0000
 scx-ai GLM-5.2 $0.6100 $1.9800
 bedrock ap-south-1/deepseek.v3-v1:0 $0.6824 $1.9767
@@ -2444,6 +2456,7 @@ cloudflare @cf/meta/llama-2-7b-chat-int8 $1.9230 $1.9230
 cloudflare @cf/mistral/mistral-7b-instruct-v0.1 $1.9230 $1.9230
 cloudflare @hf/thebloke/codellama-7b-instruct-awq $1.9230 $1.9230
 gmi zai-org/GLM-5-FP8 $0.6000 $1.9200
+together_ai deepseek-ai/DeepSeek-V4.1-Flash-1214-fast $0.4800 $1.9200
 bedrock ap-southeast-2/deepseek.v3.2 $0.6400 $1.9100
 bedrock_mantle ap-southeast-2/deepseek.v3.2 $0.6400 $1.9100
 watsonx bigscience/mt0-xxl $1.9080 $1.9080
@@ -2474,6 +2487,7 @@ bedrock_converse deepseek.v3.2 $0.6200 $1.8500
 bedrock_converse us.deepseek.v3.2 $0.6200 $1.8500
 bedrock_mantle deepseek.v3.2 $0.6200 $1.8500
 empiriolabs qwen3-6-plus:variant1 $0.3100 $1.8500
+crusoe nvidia/Nemotron-3-Nano-Omni-Reasoning-30B-A3B $0.3000 $1.8300
 kyma muse-glimmer-30b $0.4554 $1.8210
 bedrock ap-northeast-1/mistral.magistral-small-2509 $0.6100 $1.8200
 bedrock ap-northeast-1/mistral.mistral-large-3-675b-instruct $0.6100 $1.8200
@@ -2830,7 +2844,6 @@ azure_ai gpt-5.6-luna-2026-07-09 $0.2000 $1.2000
 baseten MiniMaxAI/MiniMax-M2.5 $0.3000 $1.2000
 baseten deepseek-ai/DeepSeek-V4.1-Flash $0.3000 $1.2000
 baseten deepseek-ai/DeepSeek-V4.1-Flash-1017 $0.3000 $1.2000
-baseten deepseek-ai/DeepSeek-V4.1-Flash-1214 $0.3000 $1.2000
 baseten reflection/Beam-1.0 $0.4000 $1.2000
 baseten thinkingmachines/inkling-small $0.5000 $1.2000
 bedrock us-east-1/minimax.minimax-m2.1 $0.3000 $1.2000
@@ -2857,6 +2870,8 @@ cerebras llama-3.3-70b $0.8500 $1.2000
 coralbricks deepseek-v4.1-flash $0.0100 $1.2000
 coralbricks deepseek-v4.1-flash-fast $0.0100 $1.2000
 coralbricks deepseek-v4.1-flash-fast-fp4 $0.0100 $1.2000
+crusoe deepseek-ai/DeepSeek-V4.1-Flash $0.2900 $1.2000
+crusoe deepseek-ai/DeepSeek-V4.1-Flash-1214 $0.2900 $1.2000
 dashscope deepseek-v4.1-flash $0.3000 $1.2000
 dashscope deepseek-v4.1-flash-1017 $0.3000 $1.2000
 dashscope qwen-plus-2025-01-25 $0.4000 $1.2000
@@ -2864,7 +2879,6 @@ dashscope qwen-plus-2025-04-28 $0.4000 $1.2000
 dashscope qwen-plus-2025-07-14 $0.4000 $1.2000
 dashscope qwen3-next-80b-a3b-instruct $0.1500 $1.2000
 dashscope qwen3-next-80b-a3b-thinking $0.1500 $1.2000
-databricks databricks-deepseek-v4-1-flash-1214 $0.3000 $1.2000
 deepinfra meta-models/Muse-Glimmer-30B $0.3000 $1.2000
 deepinfra thinkingmachines/Inkling-Small $0.4500 $1.2000
 deepseek deepseek-flash $0.3000 $1.2000
@@ -2917,6 +2931,8 @@ nebius MiniMaxAI/MiniMax-M3 $0.3000 $1.2000
 nebius Qwen/Qwen3-Next-80B-A3B-Thinking $0.1500 $1.2000
 nebius deepseek-ai/DeepSeek-V4.1-Flash $0.3000 $1.2000
 nebius deepseek-ai/DeepSeek-V4.1-Flash-1017 $0.3000 $1.2000
+novita deepseek/deepseek-v4.1-flash $0.3000 $1.2000
+novita deepseek/deepseek-v4.1-flash-1214 $0.3000 $1.2000
 novita kwaipilot/kat-coder-pro $0.3000 $1.2000
 novita minimax/minimax-m2 $0.3000 $1.2000
 novita minimax/minimax-m2.1 $0.3000 $1.2000
@@ -3025,11 +3041,13 @@ together_ai meta-llama/Llama-3.3-70B-Instruct-Turbo $1.0400 $1.0400
 bedrock eu-west-2/nvidia.nemotron-super-3-120b $0.2300 $1.0100
 bedrock sa-east-1/meta.llama3-8b-instruct-v1:0 $0.5000 $1.0100
 bedrock_mantle eu-west-2/nvidia.nemotron-super-3-120b $0.2300 $1.0100
+databricks databricks-deepseek-v4-1-flash-1214 $0.2500 $1.0000
 anyscale codellama/CodeLlama-34b-Instruct-hf $1.0000 $1.0000
 anyscale codellama/CodeLlama-70b-Instruct-hf $1.0000 $1.0000
 anyscale meta-llama/Llama-2-70b-chat-hf $1.0000 $1.0000
 anyscale meta-llama/Meta-Llama-3-70B-Instruct $1.0000 $1.0000
 azure_ai Llama-4-Maverick-17B-128E-Instruct-FP8 $0.2500 $1.0000
+baseten deepseek-ai/DeepSeek-V4.1-Flash-1214 $0.2500 $1.0000
 bedrock meta.llama2-13b-chat-v1 $0.7500 $1.0000
 bigmodel glm-5.3-flashx $0.2857 $1.0000
 cloudflare @cf/qwen/qwen2.5-coder-32b-instruct $0.6600 $1.0000
@@ -3217,7 +3235,6 @@ bedrock ca-central-1/mistral.mixtral-8x7b-instruct-v0:1 $0.5200 $0.8100
 kyma deepseek-v4.1-flash $0.2700 $0.8100
 kyma minimax-m3.1-flash $0.2025 $0.8100
 cerebras qwen-3-32b $0.4000 $0.8000
-crusoe openai/gpt-oss-120b $0.8000 $0.8000
 deepinfra meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8 $0.2000 $0.8000
 empiriolabs deepseek-v4-1-flash-1017 $0.2000 $0.8000
 empiriolabs muse-glimmer-30b $0.2000 $0.8000
@@ -3276,6 +3293,7 @@ bedrock_mantle us-gov-east-1/nvidia.nemotron-super-3-120b $0.1800 $0.7800
 bedrock_mantle us-gov-west-1/nvidia.nemotron-super-3-120b $0.1800 $0.7800
 empiriolabs qwen3-5-plus:variant1 $0.1300 $0.7800
 inferenceapis MiniMaxAI/MiniMax-M3.1-Flash $0.2000 $0.7800
+novita qwen/qwen-mt-plus $0.2590 $0.7750
 baseten deepseek-ai/DeepSeek-V3-0324 $0.7700 $0.7700
 bedrock eu-west-1/mistral.mixtral-8x7b-instruct-v0:1 $0.4900 $0.7600
 deepinfra google/gemma-4-31B-it-Ultra $0.2700 $0.7600
@@ -3295,7 +3313,6 @@ inception mercury-2 $0.2500 $0.7500
 inception mercury-2.5 $0.2000 $0.7500
 nebius Qwen/Qwen2.5-VL-72B-Instruct $0.2500 $0.7500
 nebius deepseek-ai/DeepSeek-R1-Distill-Llama-70B $0.2500 $0.7500
-novita qwen/qwen-mt-plus $0.2500 $0.7500
 text-completion-inception mercury-edit-2 $0.2500 $0.7500
 novita meta-llama/llama-3-70b-instruct $0.5100 $0.7400
 bedrock ap-northeast-1/nvidia.nemotron-nano-12b-v2 $0.2400 $0.7300
@@ -3521,6 +3538,8 @@ lambda_ai deepseek-v3-0324 $0.2000 $0.6000
 libertai hermes-3-8b-tee $0.1500 $0.6000
 minimax MiniMax-M3.1-Flash $0.1500 $0.6000
 mistral magistral-small-latest $0.1500 $0.6000
+mistral mistral-5-0-flash $0.2100 $0.6000
+mistral mistral-5-flash $0.2100 $0.6000
 mistral mistral-small-2603 $0.1500 $0.6000
 mistral mistral-small-latest $0.1500 $0.6000
 mistral mistral-vibe-cli-fast $0.1500 $0.6000
@@ -3559,6 +3578,7 @@ vertex_ai codestral@latest $0.2000 $0.6000
 vertex_ai gemini-2.0-flash $0.1500 $0.6000
 vertex_ai gemma-4-26b-a4b-it $0.1500 $0.6000
 vertex_ai google/gemma-4-26b-a4b-it-maas $0.1500 $0.6000
+wandb deepseek-ai/DeepSeek-V4.1-Flash-1214 $0.1500 $0.6000
 watsonx google/flan-t5-xl-3b $0.6000 $0.6000
 watsonx ibm/granite-13b-chat-v2 $0.6000 $0.6000
 watsonx ibm/granite-13b-instruct-v2 $0.6000 $0.6000
@@ -3637,6 +3657,7 @@ bedrock_converse global.anthropic.claude-haiku-5-5 $0.1000 $0.5000
 bedrock_converse global.openai.gpt-6-luna $0.1000 $0.5000
 bedrock_converse global.openai.gpt-daybreak-blue-6-luna $0.1000 $0.5000
 bedrock_converse openai.gpt-6-luna $0.1000 $0.5000
+crusoe zai-org/GLM-5.3-Flash $0.1500 $0.5000
 deepinfra Qwen/Qwen3-30B-A3B $0.1200 $0.5000
 deepinfra nvidia/NVIDIA-Nemotron-3.5-Super-VL $0.1500 $0.5000
 deepinfra zai-org/GLM-5.3-Flash $0.1500 $0.5000
@@ -3655,6 +3676,7 @@ fireworks_ai accounts/fireworks/models/mixtral-8x7b-instruct-hf $0.5000 $0.5000
 fireworks_ai accounts/fireworks/models/nous-hermes-2-mixtral-8x7b-dpo $0.5000 $0.5000
 fireworks_ai accounts/fireworks/models/qwen3-30b-a3b-instruct-2507 $0.5000 $0.5000
 fireworks_ai accounts/fireworks/models/ultramarine-1-flash-us $0.1500 $0.5000
+fireworks_ai accounts/fireworks/routers/glm-5p3-flash-ultrafast $0.1500 $0.5000
 fireworks_ai accounts/fireworks/routers/glm-flash-latest $0.1500 $0.5000
 fireworks_ai fireworks-ai-moe-up-to-56b $0.5000 $0.5000
 fireworks_ai glm-5p3-flash $0.1500 $0.5000
@@ -3831,6 +3853,8 @@ bedrock_mantle google.gemma-4-31b $0.1400 $0.4000
 bedrock_mantle zai.glm-4.7-flash $0.0700 $0.4000
 bigmodel glm-5.3-flash $0.1143 $0.4000
 cloudflare @cf/zai-org/glm-4.7-flash $0.0605 $0.4000
+crusoe google/gemma-4-31b-it $0.1400 $0.4000
+crusoe nvidia/NVIDIA-Nemotron-3.5-Super-VL $0.1000 $0.4000
 dashscope deepseek-v4-flash $0.2000 $0.4000
 dashscope qwen3.5-flash $0.1000 $0.4000
 dashscope qwen3.5-flash-2026-02-23 $0.1000 $0.4000
@@ -3952,6 +3976,7 @@ groq openai/gpt-oss-20b $0.1700 $0.3600
 groq openai/gpt-oss-safeguard-20b $0.1700 $0.3600
 replicate openai/gpt-oss-20b $0.0900 $0.3600
 vertex_ai openai/gpt-oss-120b-maas $0.0900 $0.3600
+wandb Qwen/Qwen4-35B-A3B $0.0600 $0.3600
 bedrock eu-west-3/amazon.nova-lite-v1:0 $0.0880 $0.3520
 bedrock eu-west-3/eu.amazon.nova-lite-v1:0 $0.0880 $0.3520
 bedrock ap-northeast-1/google.gemma-3-12b-it $0.1100 $0.3500
@@ -4034,6 +4059,7 @@ empiriolabs step-3-5-flash $0.1000 $0.3000
 empiriolabs step-3-5-flash-2603 $0.1000 $0.3000
 fireworks_ai accounts/fireworks/models/gpt-oss-20b $0.0700 $0.3000
 fireworks_ai accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex-spot $0.0750 $0.3000
+fireworks_ai accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex $0.0750 $0.3000
 fireworks_ai accounts/fireworks/routers/deepseek-v4p1-flash-1214-spot $0.0750 $0.3000
 fireworks_ai gpt-oss-20b $0.0700 $0.3000
 gradient_ai mistral-nemo-instruct-2407 $0.3000 $0.3000
@@ -4052,6 +4078,8 @@ lambda_ai llama3.1-nemotron-70b-instruct-fp8 $0.1200 $0.3000
 lambda_ai llama3.3-70b-instruct-fp8 $0.1200 $0.3000
 lyceum deepseek/deepseek-v4-flash-0731 $0.2500 $0.3000
 mistral devstral-small-latest $0.1000 $0.3000
+mistral mistral-5-0-nano $0.1050 $0.3000
+mistral mistral-5-nano $0.1050 $0.3000
 mistral mistral-small $0.1000 $0.3000
 mistral open-mistral-nemo $0.3000 $0.3000
 mistral voxtral-small-2507 $0.1000 $0.3000
@@ -4199,6 +4227,7 @@ bedrock_converse apac.amazon.nova-lite-v1:0 $0.0630 $0.2520
 aiand deepseek-ai/deepseek-v4-flash $0.1500 $0.2500
 anyscale meta-llama/Llama-2-13b-chat-hf $0.2500 $0.2500
 azure_ai MAI-Code-2-Flash $0.0500 $0.2500
+crusoe openai/gpt-oss-120b $0.0500 $0.2500
 empiriolabs glm-5-3-flash $0.0750 $0.2500
 fireworks_ai accounts/fireworks/routers/glm-5p3-flash-flex $0.0750 $0.2500
 fireworks_ai accounts/fireworks/routers/glm-5p3-flash-spot $0.0750 $0.2500
@@ -4325,6 +4354,7 @@ bedrock_mantle mistral.ministral-3-14b-instruct $0.2000 $0.2000
 bedrock_mantle openai.gpt-oss-safeguard-20b $0.0700 $0.2000
 clf_ai_gateway glm-5.3-flash $0.0600 $0.2000
 crusoe meta-llama/Llama-3.3-70B-Instruct $0.2000 $0.2000
+crusoe nvidia/Nemotron-3.5-Lightning-30B-A3B $0.0500 $0.2000
 dashscope qwen-turbo $0.0500 $0.2000
 dashscope qwen-turbo-2024-11-01 $0.0500 $0.2000
 dashscope qwen-turbo-2025-04-28 $0.0500 $0.2000
@@ -4540,6 +4570,7 @@ bedrock_mantle mistral.ministral-3-8b-instruct $0.1500 $0.1500
 cohere_chat command-r7b-12-2024 $0.0375 $0.1500
 deepinfra Qwen/Qwen3.5-9B $0.1000 $0.1500
 deepinfra google/gemma-3-12b-it $0.0500 $0.1500
+fireworks_ai accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot $0.0375 $0.1500
 gmi openai/gpt-oss-20b $0.0400 $0.1500
 llamagate deepseek-r1-7b-qwen $0.0800 $0.1500
 llamagate dolphin3-8b $0.0800 $0.1500
@@ -4897,6 +4928,7 @@ databricks databricks-openjev-qwen35-4b $0.0420 $0.0000
 databricks databricks-qwen3-embedding-0-6b $0.0200 $0.0000
 databricks databricks-typesafeai-jev-1-14-0 $0.0420 $0.0000
 databricks system.ai.amazon-ergo-1-0 $0.0000 $0.0000
+databricks system.ai.typesafeai-jev-1-16-0 $0.0210 $0.0000
 empiriolabs aplomb-1 $0.0200 $0.0000
 eu_jev eu-jeff-1.0.0 $0.0415 $0.0000
 eu_jev eu-jeff-latest $0.0415 $0.0000
@@ -5096,8 +5128,9 @@ together_ai together-ai-embedding-up-to-150m $0.0080 $0.0000
 together_ai together/Tev1-4B-experimental $0.0420 $0.0000
 typesafe jev-1.13.0 $0.0420 $0.0000
 typesafe jev-1.14.0 $0.0420 $0.0000
+typesafe jev-1.16.0 $0.0210 $0.0000
 typesafe jev-latest $0.0420 $0.0000
-typesafe jev-preview $0.0420 $0.0000
+typesafe jev-preview $0.0210 $0.0000
 vercel_ai_gateway amazon/titan-embed-text-v2 $0.0200 $0.0000
 vercel_ai_gateway cohere/embed-v4.0 $0.1200 $0.0000
 vercel_ai_gateway google/gemini-embedding-001 $0.1500 $0.0000
@@ -5112,6 +5145,7 @@ vercel_ai_gateway openai/text-embedding-ada-002 $0.1000 $0.0000
 vercel_ai_gateway typesafe-ai/jev $0.0420 $0.0000
 vercel_ai_gateway typesafe-ai/jev-1.13.0 $0.0420 $0.0000
 vercel_ai_gateway typesafe-ai/jev-1.14.0 $0.0420 $0.0000
+vercel_ai_gateway typesafe-ai/jev-1.16.0 $0.0210 $0.0000
 vertex_ai gemini-decision-2 $0.1000 $0.0000
 vertex_ai gemini-embedding-2 $0.2000 $0.0000
 vertex_ai gemini-embedding-2-preview $0.2000 $0.0000
@@ -5247,6 +5281,7 @@ azure gpt-image-2-2026-04-21 $5.0000 -
 azure gpt-image-2.5-flare $5.0000 -
 azure gpt-image-2.5-sunburst $5.0000 -
 azure gpt-live-1 - -
+azure gpt-live-1.1 - -
 azure gpt-live-transcribe - -
 azure gpt-luna-latest - -
 azure gpt-mini-latest - -
@@ -5455,6 +5490,7 @@ chatgpt gpt-rosalind-discovery - -
 cloudflare @cf/openai/whisper - -
 cloudflare @cf/openai/whisper-large-v3-turbo - -
 cohere parse-v5.0 - -
+cohere parse-v5.1 - -
 cohere_chat c4ai-aya-vision-32b - -
 cohere_chat command-r7b-arabic-02-2025 - -
 cohere_chat tiny-aya-earth - -
@@ -5718,6 +5754,8 @@ fal_ai bytedance/seedance-2.5/us/draft/complete - -
 fal_ai bytedance/seedance-2.5/us/image-to-video - -
 fal_ai bytedance/seedance-2.5/us/reference-to-video - -
 fal_ai bytedance/seedance-2.5/us/text-to-video - -
+fal_ai bytedance/seedance-2.6/image-to-video - -
+fal_ai bytedance/seedance-2.6/text-to-video - -
 fal_ai bytedance/seedance-latest/image-to-video - -
 fal_ai bytedance/seedance-latest/reference-to-video - -
 fal_ai bytedance/seedance-latest/text-to-video - -
@@ -6565,8 +6603,13 @@ fal_ai meshy/v6/retexture - -
 fal_ai meshy/v7.1/image-to-3d - -
 fal_ai meshy/v7.1/multi-image-to-3d - -
 fal_ai meshy/v7.1/text-to-3d - -
+fal_ai meta/muse-image-2 - -
+fal_ai meta/muse-image-2/edit - -
 fal_ai meta/muse-image/edit - -
 fal_ai meta/muse-image/text-to-image - -
+fal_ai meta/muse-video-2/image-to-video - -
+fal_ai meta/muse-video-2/reference-to-video - -
+fal_ai meta/muse-video-2/text-to-video - -
 fal_ai microsoft/mai-image-2.7/edit - -
 fal_ai microsoft/mai-image-2.7/flash/edit - -
 fal_ai microsoft/mai-image-2.7/flash/text-to-image - -
@@ -6610,6 +6653,7 @@ fal_ai openai/gpt-image-2.5/sunburst/edit - -
 fal_ai openai/gpt-image-2.5/sunburst/text-to-image - -
 fal_ai openai/gpt-image-2/edit - -
 fal_ai pixelcut/background-removal - -
+fal_ai pixelcut/expand - -
 fal_ai pixelcut/looping-video - -
 fal_ai pixelcut/product-photo - -
 fal_ai pixverse/music-video/vibemv - -
@@ -6648,6 +6692,9 @@ fal_ai tbc/mischief-1/image-to-video - -
 fal_ai tripo3d/h3.1/image-to-3d - -
 fal_ai tripo3d/h3.1/multiview-to-3d - -
 fal_ai tripo3d/h3.1/text-to-3d - -
+fal_ai tripo3d/h3.5/image-to-3d - -
+fal_ai tripo3d/h3.5/multiview-to-3d - -
+fal_ai tripo3d/h3.5/text-to-3d - -
 fal_ai tripo3d/p1/image-to-3d - -
 fal_ai tripo3d/p1/text-to-3d - -
 fal_ai tripo3d/p2/image-to-3d - -
@@ -6713,6 +6760,7 @@ fireworks_ai accounts/fireworks/routers/auto-instant - -
 fireworks_ai accounts/fireworks/routers/firerouter - -
 fireworks_ai kimi-latest - -
 fireworks_ai minimax-latest - -
+gemini gemini-4-helium - -
 gemini gemini-4-live-translate - -
 gemini nano-banana-latest - -
 gemini veo-3.1-fast-generate-001 - -
@@ -6807,6 +6855,8 @@ medium 1536-x-1024/gpt-image-1-mini - -
 medium 1536-x-1024/gpt-image-1.5 - -
 medium 1536-x-1024/gpt-image-1.5-2025-12-16 - -
 meta muse-image-1.0 - -
+meta muse-image-2.0 - -
+meta muse-realtime-voice-1.0 - -
 meta muse-voice-transcribe-1.0 - -
 meta sam-3.1 - -
 meta_llama Llama-3.3-70B-Instruct - -
@@ -6962,6 +7012,7 @@ openai gpt-image-2.6-flare $5.0000 -
 openai gpt-image-2.6-sunburst $5.0000 -
 openai gpt-live-1 - -
 openai gpt-live-1.1 - -
+openai gpt-live-1.2 - -
 openai gpt-live-transcribe - -
 openai gpt-realtime-translate - -
 openai gpt-realtime-whisper - -
@@ -7326,6 +7377,8 @@ runwayml eleven_multilingual_v2 - -
 runwayml eleven_v3 - -
 runwayml eleven_v4 - -
 runwayml eleven_v4_turbo - -
+runwayml fish_drama_3 - -
+runwayml fish_s2_1_pro - -
 runwayml gemini_2.5_flash - -
 runwayml gemini_image3.1_flash_lite - -
 runwayml gemini_omni_flash - -
@@ -7352,12 +7405,15 @@ runwayml klingO3_standard - -
 runwayml kling_4 - -
 runwayml kling_4_5 - -
 runwayml kling_4_flash - -
+runwayml krea_image_3 - -
 runwayml muse_image - -
+runwayml muse_image_2 - -
 runwayml pixverse_v7 - -
 runwayml seedance-latest - -
 runwayml seedance2 - -
 runwayml seedance2_5 - -
 runwayml seedance2_5_flash - -
+runwayml seedance2_6 - -
 runwayml seedance2_fast - -
 runwayml seedance2_mini - -
 runwayml seedream5_flash - -
